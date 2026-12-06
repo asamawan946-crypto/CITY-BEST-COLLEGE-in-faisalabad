@@ -1,8 +1,10 @@
-from flask import Flask, request
+import streamlit as st
 
-app = Flask(__name__)
+st.set_page_config(page_title="CITY BEST COLLEGE - Faisalabad", page_icon="🎓")
 
-# City Best College - Class 11 - Faisalabad
+st.title("🎓 CITY BEST COLLEGE")
+st.subheader("Faisalabad | Class 11 - Result 2026")
+
 results = {
     "190121": {"name": "Ahmad", "marks": "888 / 1100", "grade": "A+", "status": "PASS"},
     "190922": {"name": "Ali", "marks": "657 / 1100", "grade": "C", "status": "PASS"},
@@ -11,41 +13,35 @@ results = {
     "190925": {"name": "Arman", "marks": "750 / 1100", "grade": "A", "status": "PASS"},
 }
 
-@app.route('/', methods=['GET', 'POST'])
-def home():
-    result_html = ""
-    if request.method == 'POST':
-        roll = request.form.get('roll').strip()
-        if roll in results:
-            s = results[roll]
-            result_html = f"""
-            <div style='background:#e8f5e9; padding:20px; border-radius:12px; text-align:left; max-width:350px; margin:auto; line-height:1.8'>
-            <b>College:</b> City Best College, Faisalabad<br>
-            <b>Class:</b> 11<br>
-            <b>Naam:</b> {s['name']}<br>
-            <b>Roll No:</b> {roll}<br>
-            <b>Marks:</b> {s['marks']}<br>
-            <b>Grade:</b> {s['grade']}<br>
-            <b>Status:</b> {s['status']} ✅
-            </div>
-            """
-        else:
-            result_html = "<h3>❌ Ye Roll Number nahi mila</h3>"
-    
-    return f"""
-    <div style="text-align:center; font-family:Arial; padding:20px; background:#eef2f7; min-height:100vh">
-    <h1 style="color:#0b3d91">CITY BEST COLLEGE FAISALABAD</h1>
-    <h2>Class 11 Result 2026</h2>
-    <p>City Results For Students</p>
-    <form method="POST">
-        <input name="roll" placeholder="Roll Number Likhen" style="padding:13px; font-size:18px; border-radius:8px; width:280px; text-align:center">
-        <br><br>
-        <button style="padding:13px 30px; background:#0b3d91; color:white; border:none; border-radius:8px; font-size:18px">Result Dekhen</button>
-    </form>
-    <br>{result_html}
-    </div>
-    """
-import os
-if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+st.header("🔍 Apna Result Check Karein")
+roll = st.text_input("Apna Roll Number Likhein (Masalan: 190121)")
+
+if st.button("Result Dekhein"):
+    if roll in results:
+        r = results[roll]
+        st.success(f"Naam: {r['name']}")
+        st.write(f"**Marks:** {r['marks']}")
+        st.write(f"**Grade:** {r['grade']}")
+        st.write(f"**Status:** {r['status']}")
+    else:
+        st.error("Roll Number nahi mila! Dobara check karein.")
+
+st.markdown("---")
+st.header("📚 Courses")
+st.write("FSc Pre-Medical | FSc Pre-Engineering | ICS | I.Com | FA")
+
+st.header("📝 Admission Form")
+name = st.text_input("Apna Naam")
+phone = st.text_input("Mobile Number")
+course = st.selectbox("Course", ["FSc Pre-Medical", "FSc Pre-Engineering", "ICS", "I.Com", "FA"])
+
+if st.button("Apply Karein"):
+    if name and phone:
+        st.success(f"Shukriya {name}! Hum aapko {phone} pe call karein ge.")
+    else:
+        st.warning("Naam aur Mobile likhein.")
+
+st.header("📞 Contact")
+st.write("📍 Faisalabad, Punjab")
+st.write("📱 0300-1234567")
+st.write("© 2026 CITY BEST COLLEGE - Faisalabad")
